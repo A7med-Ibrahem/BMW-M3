@@ -1,0 +1,1286 @@
+<!-- # BMW M3 Black - Ultimate Luxury & Performance (Professional Animation)
+
+Here's a complete, animated, professional HTML page for the BMW M3 Black:
+
+```html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW M3 Black - The Ultimate Driving Machine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bmw-blue: #0066b1;
+            --bmw-dark: #111;
+            --bmw-light: #f5f5f5;
+            --bmw-accent: #e60000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bmw-light);
+            color: var(--bmw-dark);
+            overflow-x: hidden;
+        }
+        video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-height: 100%;
+      min-width: 100%;
+      object-fit: cover; /* يخلي الفيديو يغطي الشاشة بالكامل */
+      z-index: -1; /* يخليه ورا المحتوى */
+    }
+    @media (max-width: 768px) {
+      .content h1 {
+        font-size: 2rem;
+      }
+      .content p {
+        font-size: 1rem;
+      }
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: rgba(0, 0, 0, 0.3); /* شفاف خلف النص */
+      
+      border-radius: 10px;
+    }
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bmw-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .preloader.fade-out {
+            opacity: 0;
+        }
+        
+        .preloader-logo {
+            width: 150px;
+            height: 150px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.5s ease;
+        }
+        
+        nav.scrolled {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 5%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .logo {
+            width: 60px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 40px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--bmw-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.8s;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--bmw-blue);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 1.1s;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--bmw-accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.4s, bounce 2s infinite 2.4s;
+        }
+        
+        /* About Section */
+        .section {
+            padding: 100px 10%;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 80px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--bmw-blue);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--bmw-blue);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            flex: 1;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Specs Section */
+        .specs-section {
+            background-color: var(--bmw-dark);
+            color: white;
+        }
+        
+        .specs-section .section-title:after {
+            background-color: var(--bmw-accent);
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .spec-card {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .spec-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            background-color: rgba(255,255,255,0.15);
+        }
+        
+        .spec-card i {
+            font-size: 2.5rem;
+            color: var(--bmw-blue);
+            margin-bottom: 20px;
+        }
+        
+        .spec-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .spec-card p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        /* Performance Section */
+        .performance-meters {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .meter {
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .meter-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--bmw-blue);
+            margin-bottom: 10px;
+        }
+        
+        .meter-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* 360 Viewer */
+        .viewer-container {
+            position: relative;
+            height: 500px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .viewer-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+        }
+        
+        .viewer-nav button {
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .viewer-nav button:hover {
+            background-color: var(--bmw-blue);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--bmw-light);
+        }
+        
+        .testimonial-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .testimonial {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--bmw-blue);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--bmw-blue);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--bmw-dark);
+            color: white;
+        }
+        
+        .contact-section .section-title:after {
+            background-color: var(--bmw-accent);
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--bmw-blue);
+        }
+        
+        .contact-info p {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bmw-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--bmw-dark);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--bmw-blue);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,102,177,0.2);
+        }
+        
+        .submit-btn {
+            background-color: var(--bmw-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--bmw-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: white;
+            padding: 50px 10% 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--bmw-blue);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--bmw-blue);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+                color: white;
+                font-size: 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 80px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <img src="https://www.bmw.com/etc.clientlibs/ds2-webcomponents/clientlibs/clientlib/resources/img/BMW_White_Logo.svg" alt="BMW Logo" class="preloader-logo">
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="#">
+            <img src="https://www.bmw.com/etc.clientlibs/ds2-webcomponents/clientlibs/clientlib/resources/img/BMW_White_Logo.svg" alt="BMW Logo" class="logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#specs">Specifications</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#performance">Performance</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        
+        <video autoplay muted loop class="video-background">
+    <source src="BMW M3 Competition - 4K Cinematic Short Video(720P_HD).mp4" type="video/mp4">
+    متصفحك لا يدعم تشغيل الفيديو
+  </video>
+
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>BMW M3 Competition</h1>
+            <p>The ultimate expression of power and precision. With its 510 horsepower inline-6 engine, aggressive styling, and cutting-edge technology, the BMW M3 Black demands attention on every road.</p>
+            <a href="#contact" class="cta-button">Book a Test Drive</a>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">The Black Beast</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Uncompromising Performance</h3>
+                <p>The BMW M3 Competition in Jet Black combines breathtaking performance with head-turning aesthetics. Every curve and contour is designed to slice through the air with maximum efficiency while making a bold statement.</p>
+                <p>Under the hood lies a 3.0-liter M TwinPower Turbo inline 6-cylinder engine that delivers 510 horsepower and 650 Nm of torque. The result? 0-100 km/h in just 3.9 seconds.</p>
+                <p>The M-specific suspension, braking system, and rear-wheel drive with Active M Differential ensure that this power is translated into exhilarating driving dynamics.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.pexels.com/photos/29580174/pexels-photo-29580174.jpeg?cs=srgb&dl=pexels-bleri-29580174.jpg&fm=jpg" alt="BMW M3 Black">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Specs Section -->
+    <section class="section specs-section" id="specs">
+        <h2 class="section-title">Technical Specifications</h2>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>Performance</h3>
+                <p>3.0L M TwinPower Turbo I6</p>
+                <p>510 hp @ 6,250 rpm</p>
+                <p>650 Nm torque</p>
+                <p>0-100 km/h in 3.9s</p>
+                <p>Top speed 290 km/h</p>
+            </div>
+            <div class="spec-card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>Design</h3>
+                <p>Jet Black metallic paint</p>
+                <p>M-specific aerodynamic package</p>
+                <p>19" M light-alloy wheels</p>
+                <p>LED headlights with Laserlight</p>
+                <p>Carbon fiber roof</p>
+            </div>
+            <div class="spec-card">
+                <i class="fas fa-cogs"></i>
+                <h3>Technology</h3>
+                <p>M Drive Professional</p>
+                <p>12.3" digital instrument cluster</p>
+                <p>10.25" touchscreen display</p>
+                <p>Harman Kardon surround sound</p>
+                <p>Driving Assistant Professional</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Fs1.cdn.autoevolution.com%2Fimages%2Fnews%2Fgallery%2Fmurdered-out-bmw-m3-proves-less-is-more-sports-sedan-is-darker-than-night-itself_1.jpg&sp=1755225635T728c8b5d5c0f055daab521e8dcabb5333b2bd27073bb9bb8dd9ee70b30d7a9bf" alt="BMW M3 Front">
+                <div class="gallery-overlay">
+                    <h3>Aggressive Front Design</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.4qnKKqKRPURmUIIfdAb-EgHaF7%3Fpid%3DApi&sp=1755225635T132e545a75a04c37296bc864746708c052d2c9535fc97171b326aaf71835310c">
+                <div class="gallery-overlay">
+                    <h3>Muscular Side Profile</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaheFYM3jBluhwl-qo2fJZgq3Cul5gT8UK_Q&s" alt="BMW M3 Rear">
+                <div class="gallery-overlay">
+                    <h3>Sporty Rear View</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.rkeuFo0lhtULSZ2tThqsewHaEK%3Fr%3D0%26pid%3DApi&sp=1755226029Taa06162eaebba6ee77fb9e48c4f402f66fda88dee3e40940a1b9a0851d754adb" alt="BMW M3 Interior">
+                <div class="gallery-overlay">
+                    <h3>Luxury Interior</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Fw0.peakpx.com%2Fwallpaper%2F827%2F360%2FHD-wallpaper-bmw-m3-auto-black-car-f80-m-power-sedan-tuning-vehicle.jpg&sp=1755225635T13538a04fcc0a656507c0b2523a979beb032a5787da8871b80e1e9ba2a2a3734" alt="BMW M3 Details">
+                <div class="gallery-overlay">
+                    <h3>Precision Details</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Fcdn.wallpapersafari.com%2F97%2F80%2FgMbyB1.jpg&sp=1755225635Ta9fdd96ad96b9a908f9b4b262f51beea2e002b7ea28507010c39e500149bbc68" alt="BMW M3 Engine">
+                <div class="gallery-overlay">
+                    <h3>Powerful Engine</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Performance Section -->
+    <section class="section" id="performance">
+        <h2 class="section-title">Performance Data</h2>
+        <div class="performance-meters">
+            <div class="meter">
+                <div class="meter-value">510</div>
+                <div class="meter-label">Horsepower</div>
+            </div>
+            <div class="meter">
+                <div class="meter-value">3.9s</div>
+                <div class="meter-label">0-100 km/h</div>
+            </div>
+            <div class="meter">
+                <div class="meter-value">290</div>
+                <div class="meter-label">Top Speed (km/h)</div>
+            </div>
+            <div class="meter">
+                <div class="meter-value">650</div>
+                <div class="meter-label">Torque (Nm)</div>
+            </div>
+        </div>
+        
+        
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="testimonial-avatar">
+                <p class="testimonial-text">"The BMW M3 Black is simply phenomenal. The power delivery is explosive yet controlled, and the handling is razor-sharp. It's the perfect combination of luxury and performance."</p>
+                <p class="testimonial-author">- Michael Johnson, Automotive Journalist</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Experience The Power</h3>
+                <p>Ready to feel the adrenaline rush of the BMW M3 Black? Contact us to schedule a test drive or to learn more about customization options.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Performance Ave, Munich, Germany</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <span>+49 89 123 4567</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@bmw-m3-black.com</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Interest</label>
+                        <select id="interest">
+                            <option value="test-drive">Test Drive</option>
+                            <option value="purchase">Purchase Inquiry</option>
+                            <option value="customization">Customization Options</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>BMW M3 Black</h3>
+                <p>The ultimate driving machine. Experience power, precision, and luxury in its purest form.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#specs">Specifications</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates on special offers and events.</p>
+                <form>
+                    <input type="email" placeholder="Your Email" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: none;">
+                    <button type="submit" style="background: var(--bmw-blue); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 BMW M3 Black. All rights reserved. BMW and M3 are registered trademarks of BMW AG.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.querySelector('.preloader');
+            setTimeout(() => {
+                preloader.classList.add('fade-out');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+        
+               // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                mobileMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            
+            if (mobileMenu.classList.contains('active')) {
+                this.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                this.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        
+        
+        let currentViewerIndex = 0;
+        const viewerImage = document.getElementById('viewer-image');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        function updateViewerImage() {
+            viewerImage.src = viewerImages[currentViewerIndex];
+            viewerImage.style.opacity = 0;
+            setTimeout(() => {
+                viewerImage.style.opacity = 1;
+            }, 100);
+        }
+        
+        prevBtn.addEventListener('click', function() {
+            currentViewerIndex = (currentViewerIndex - 1 + viewerImages.length) % viewerImages.length;
+            updateViewerImage();
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            currentViewerIndex = (currentViewerIndex + 1) % viewerImages.length;
+            updateViewerImage();
+        });
+
+        // Scroll reveal animations
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.section-title, .about-content, .specs-grid, .gallery-grid, .performance-meters, .viewer-container, .testimonial-slider, .contact-container');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Run once on page load
+
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonials = [
+            {
+                avatar: 'https://images.pexels.com/photos/29580174/pexels-photo-29580174.jpeg?cs=srgb&dl=pexels-bleri-29580174.jpg&fm=jpg',
+                text: '"The BMW M3 Black is simply phenomenal. The power delivery is explosive yet controlled, and the handling is razor-sharp. It\'s the perfect combination of luxury and performance."',
+                author: '- Michael Johnson, Automotive Journalist'
+            },
+            {
+                avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
+                text: '"I\'ve owned many sports cars, but nothing compares to the thrill of driving the M3. The Jet Black finish turns heads everywhere I go, and the performance is breathtaking."',
+                author: '- Sarah Williams, M3 Owner'
+            },
+            {
+                avatar: 'https://randomuser.me/api/portraits/men/75.jpg',
+                text: '"As a professional race car driver, I appreciate the precision engineering of the M3. It delivers track-level performance while remaining comfortable for daily driving."',
+                author: '- David Chen, Professional Driver'
+            }
+        ];
+
+        function showTestimonial(index) {
+            const testimonialElement = document.querySelector('.testimonial');
+            testimonialElement.innerHTML = `
+                <img src="${testimonials[index].avatar}" alt="Client" class="testimonial-avatar">
+                <p class="testimonial-text">${testimonials[index].text}</p>
+                <p class="testimonial-author">${testimonials[index].author}</p>
+            `;
+            
+            // Add fade animation
+            testimonialElement.style.opacity = 0;
+            setTimeout(() => {
+                testimonialElement.style.opacity = 1;
+            }, 300);
+        }
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Initial testimonial
+        showTestimonial(currentTestimonial);
+
+        // Form submission
+        const contactForm = document.querySelector('.contact-form form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Show success message
+            alert(`Thank you, ${name}! We've received your inquiry and will contact you at ${email} shortly.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Scroll down button
+        document.querySelector('.scroll-down').addEventListener('click', function() {
+            window.scrollTo({
+                top: window.innerHeight - 80,
+                behavior: 'smooth'
+            });
+        });
+
+        // Video mute/unmute toggle
+        const heroVideo = document.querySelector('.hero-video');
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'KeyM') {
+                heroVideo.muted = !heroVideo.muted;
+            }
+        });
+
+        // Performance counter animation
+        const meters = document.querySelectorAll('.meter-value');
+        const meterValues = [510, 3.9, 290, 650];
+        const meterDurations = [2000, 1500, 2500, 2200];
+        
+        function animateCounters() {
+            meters.forEach((meter, index) => {
+                const target = meterValues[index];
+                const duration = meterDurations[index];
+                const start = 0;
+                const increment = target / (duration / 16); // 60fps
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        clearInterval(timer);
+                        current = target;
+                    }
+                    
+                    if (index === 1) { // For the 0-100 time
+                        meter.textContent = current.toFixed(1) + 's';
+                    } else {
+                        meter.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Only animate counters when section is in view
+        const performanceSection = document.querySelector('#performance');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(performanceSection);
+    </script>
+</body>
+</html>
